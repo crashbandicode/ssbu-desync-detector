@@ -58,17 +58,45 @@ The consoles stopped agreeing on the match."*
 - **Offline matches:** not recorded. Replays played from the Vault are.
 - **Text:** the reason is added to English pop-ups only.
 
+## Current release
+
+ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for players investigating a disconnect.
+
+## What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
+
 ## Install
 
-Tested on: Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Download [libssbu_desync_detector.nro](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.5.1/libssbu_desync_detector.nro) and copy it to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
 
-Copy `libssbu_desync_detector.nro` to
-`sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`. The latest
-release is
-[v0.4.0](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/tag/v0.4.0)
-(2026-11-07); `main` builds 0.5.1, which is not released. Output goes to
-`sd:/ultimate/ssbu-desync-detector/`. Recordings are kept only for matches
-that did not end normally, and the log is capped at two 1 MiB files.
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
+
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
+
+## What changed
+
+| Change | Guide |
+| --- | --- |
+| Record each stock loss and mark self-destructs separately. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md) |
+| Count both in the session summary. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md) |
+
+## Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Quickplay stock losses and self-destructs | no | yes |
+
+## Known limits
+
+Local wireless stock tracking has no recorded test. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md)
 
 ## More
 
