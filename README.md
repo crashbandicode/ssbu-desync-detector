@@ -69,7 +69,7 @@ ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for p
 | Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
 | Super Smash Bros. Ultimate | 13.0.5 | — | — |
 | Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
-| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | [Skyline](https://git.syntaxbyexample.com/intpa/skyline) | Protects the log queue when multiple threads write at once. |
 
 ## Install
 
