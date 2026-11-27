@@ -125,7 +125,7 @@ System error applets and other languages are outside the dialog change. [Guide](
 
 ## v0.2.0
 
-ssbu-desync-detector v0.2.0 (2026-10-31) records how an online match ended for players investigating a disconnect.
+ssbu-desync-detector v0.2.0 (2026-10-30) records how an online match ended for players investigating a disconnect.
 
 ### What you need
 
