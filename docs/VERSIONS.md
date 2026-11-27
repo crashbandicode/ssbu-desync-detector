@@ -1,77 +1,205 @@
-# Versions
+# Release history
 
-2026-11-13. What each version added, where it is, and what tested it. Moved here from the README and checked against
-the Forgejo releases, the card-install receipts and the run logs named below.
+## v0.5.1
 
-| Version | Build | Released | On the card |
-|---|---|---|---|
-| 0.5.1 | `baf8387` (in `main`), NRO `36027bb7…` | no tag or release | since 2026-11-12 22:26Z |
-| 0.5.0 | `ac75be2`, NRO `dc8ee988…` | no tag or release | 2026-11-12 20:29Z to 22:26Z |
-| 0.4.0 | tag `v0.4.0`, `ca0c149`, NRO `a31ad657…` | 2026-11-07 | 2026-11-07 18:43Z to 2026-11-12 20:29Z |
-| 0.3.0 | tag `v0.3.0`, `49214c1`, NRO `0ac90bc6…` | 2026-11-06 | 2026-11-06 11:55Z to 2026-11-07 18:43Z |
-| 0.2.0 | tag `v0.2.0`, `1daf9a2`, NRO `29067bb6…` | 2026-10-30 | until 2026-11-03 16:13Z |
-| 0.1.0 | tag `v0.1.0`, `977fb5b`, NRO `95e7def9…` | 2026-10-29 | installed (its `manifest.json`; dates not recorded) |
+ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for players investigating a disconnect.
 
-Card times are the install receipts' finish times: `smash-training-lobby/artifacts/card-install-detector-0.5.1/` and
-`card-install-detector-0.5.0/` on the Surface; `/home/intpa/ssbu-desync-detector-release/v0.4.0-install/` and
-`/home/intpa/ssbu-desync-detector-card-20261106-v030/` on the Yoga. From 2026-11-03 16:13Z to the 0.3.0 install the
-card ran the unreleased telemetry build `02488cdc` ([DISCONNECT-DIALOG.md](DISCONNECT-DIALOG.md)).
+### What you need
 
-## 0.5.1
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
 
-Logs every stock a fighter loses (`stock_lost`, marked when it was a self-destruct), read from the game's own
-per-fighter counters, and the summary's `kos=` and new `self_destructs=` count them
-([MATCH-TELEMETRY.md](MATCH-TELEMETRY.md)). Dialogs are unchanged from 0.4.0.
+### Install
 
-- Host tests: 168 pass (`cargo test` on `846814c`, 2026-11-13).
-- Eden, Quickplay pairs on the Yoga: `proof-36027bb7-r8` (two falls after a hit, `self_destruct=no` on both
-  consoles at the same frame) and `proof-36027bb7-r10` (a run-off at GO, `self_destruct=yes`, `self_destructs=1`).
-- Local wireless: not tested. `a-ldn-sd051-0c628724` (Surface, 2026-11-12) failed before the match.
-- Switch: no card log since the install has been read.
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Download [libssbu_desync_detector.nro](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.5.1/libssbu_desync_detector.nro) and copy it to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
 
-## 0.5.0
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
 
-Read-only match lines in `events.log`: `match_start`, `ko`, `peer_end_path`, `session_end` and one
-`session_summary` per session (with `ssbu-stall-press-carry` 0.2.0's counters when it is loaded), and the last
-online session's verdict in `last-session.txt`. Dialogs are unchanged from 0.4.0.
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
 
-- Eden, Quickplay pairs on the Yoga: `proof-dc8ee988-r2` and `-r4` to `-r7`. Every match in r4 to r7 ended
-  `sync_end … desync_seen=0` on both consoles. In r2's second match the idle console was removed by the game
-  (`fault code=1`, `session_end … net_result=-993`) and the other ended normally.
-- Local wireless, `a-ldn-fix020t-0c628724` (Surface, 2026-11-12, diag build `a42d6c51`): both consoles logged
-  `session slot=2 kind=online`, `sync_end … desync_seen=0`, `peer_end_path`, `session_end` and `session_summary`,
-  but no `match_start` or `ko`, and `kos=0` although the host walked off 4 times.
+### What changed
 
-## 0.4.0
+| Change | Guide |
+| --- | --- |
+| Record each stock loss and mark self-destructs separately. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md) |
+| Count both in the session summary. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md) |
 
-One `events.log` line when Smash arms the countdown that stops the frame counter (`fault`: the fault-table number,
-the frame, the mask and the ten table words, [FAULT-CODE.md](FAULT-CODE.md)). The same reason as 0.3.0 is appended
-to the English "Canceled", "Canceled." and "You disconnected in the middle of your last online battle." texts, and
-`notice_text` logs which function asked for the text ([CANCELED-NOTICE.md](CANCELED-NOTICE.md)).
+### Tested on
 
-- Eden, 2026-11-12 (Yoga, release `a31ad657`): `fault code=1 frame=3215 … words=0,1,0,…` in `dbl-ga-02420ee`,
-  `dbl-gb-02420ee` and `dbl-gb2-02420ee`; on console a of `dbl-ga` and `dbl-gb2` also
-  `notice_text kind=canceled_period … verdict=unknown`.
-- Switch: the card log read on 2026-11-11 (`smash-training-lobby/artifacts/phase23/hang-add-new/console-sd-2026-11-11/`,
-  0.4.0 boots only) has 25 `sync_end trigger=normal` and no `fault`, `notice_text` or `communication_text` line.
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Quickplay stock losses and self-destructs | no | yes |
 
-## 0.3.0
+### Known limits
 
-Appends the reason to the game's English connection-error pop-ups, on both ways the game builds that text, and
-records telemetry around disconnects ([DISCONNECT-DIALOG.md](DISCONNECT-DIALOG.md)).
+Local wireless stock tracking has no recorded test. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md)
 
-- Eden: `dd-popup-y03` and `dd-popup-y05` (2026-11-05, pre-release builds `b5fa80f8` and `92fbcf84` of the same
-  text routes) showed the reason under "A connection error has occurred." on both consoles. The README GIFs
-  (2026-11-06) are release 0.3.0 in `dd-gif-a1` against 0.2.0 in `dd-gif-b1`; those run folders are no longer on
-  the Surface or the Yoga, so their record is `HANDOFF.md`.
-- Switch: no card log from the 0.3.0 days has been read.
+## v0.4.0
 
-## 0.2.0
+ssbu-desync-detector v0.4.0 (2026-11-07) records how an online match ended for players investigating a disconnect.
 
-0.1.0's code built with link-time optimization: 124 KiB of memory instead of 552 KiB (text + ro + data + bss in
-each release's `manifest.json`).
+### What you need
 
-## 0.1.0
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [latest](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
 
-The lockstep and playback hooks, the frame files, the recordings and the referee. The Eden proof
-([EDEN-PROOF.md](EDEN-PROOF.md)) ran the earlier build `b15e929`.
+### Install
+
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Extract [ssbu-desync-detector-v0.4.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.4.0/ssbu-desync-detector-v0.4.0-sd.zip) to the SD card root. The plugin goes to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. The ZIP’s `sd:/SSBU-DESYNC-DETECTOR-README.txt` is for reference. The standalone NRO duplicates the ZIP’s plugin.
+4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
+
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
+
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
+
+### What changed
+
+| Change | Guide |
+| --- | --- |
+| Record the game’s fault code when its frame-stop countdown starts. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.4.0/README.md) |
+| Add a known reason to English cancellation and reconnect notices. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.4.0/README.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Fault code and “Canceled.” notice | no | yes |
+| Reconnect warning | no | no |
+
+### Known limits
+
+Notices keep their original wording when the detector has no verdict. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.4.0/README.md)
+
+## v0.3.0
+
+ssbu-desync-detector v0.3.0 (2026-11-06) records how an online match ended for players investigating a disconnect.
+
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [latest](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
+
+### Install
+
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Extract [ssbu-desync-detector-v0.3.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.3.0/ssbu-desync-detector-v0.3.0-sd.zip) to the SD card root. The plugin goes to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. The ZIP’s `sd:/SSBU-DESYNC-DETECTOR-README.txt` is for reference. The standalone NRO duplicates the ZIP’s plugin.
+4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
+
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
+
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
+
+### What changed
+
+| Change | Guide |
+| --- | --- |
+| Add the detected reason to English connection-error dialogs. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.3.0/README.md) |
+| Log network state and frame activity around disconnects. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.3.0/README.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Forced-desync dialog and subsequent normal match | no | yes |
+
+### Known limits
+
+System error applets and other languages are outside the dialog change. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.3.0/README.md)
+
+## v0.2.0
+
+ssbu-desync-detector v0.2.0 (2026-10-31) records how an online match ended for players investigating a disconnect.
+
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [latest](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
+
+### Install
+
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Extract [ssbu-desync-detector-v0.2.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.2.0/ssbu-desync-detector-v0.2.0-sd.zip) to the SD card root. The plugin goes to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. The ZIP’s `sd:/SSBU-DESYNC-DETECTOR-README.txt` is for reference. The standalone NRO duplicates the ZIP’s plugin.
+4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
+
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
+
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
+
+### What changed
+
+| Change | Guide |
+| --- | --- |
+| Reduce plugin memory use from 552 KiB to 124 KiB. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.2.0/README.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Plugin load and offline match | no | yes |
+| Online desync with this release | no | no |
+
+### Known limits
+
+The online replay check used an earlier build. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.2.0/README.md)
+
+## v0.1.0
+
+ssbu-desync-detector v0.1.0 (2026-10-29) records how an online match ended for players investigating a disconnect.
+
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [latest](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [latest](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a plugin fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | none | — |
+
+### Install
+
+1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
+2. Extract [ssbu-desync-detector-v0.1.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.1.0/ssbu-desync-detector-v0.1.0-sd.zip) to the SD card root. The plugin goes to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+3. The ZIP’s `sd:/SSBU-DESYNC-DETECTOR-README.txt` is for reference. The standalone NRO duplicates the ZIP’s plugin.
+4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
+
+**Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
+
+**Uninstall.** Remove the NRO. Your saved recordings remain in `sd:/ultimate/ssbu-desync-detector/`.
+
+### What changed
+
+| Change | Guide |
+| --- | --- |
+| Save the desync frame and recording for replay in an unmodded game. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.1.0/docs/EDEN-PROOF.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Forced desync and replay using earlier test build | no | yes |
+
+### Known limits
+
+A recording from just one console can leave the verdict inconclusive. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.1.0/docs/EDEN-PROOF.md)
