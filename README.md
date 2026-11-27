@@ -10,7 +10,7 @@ and keeps the match's recording, so an unmodded game can replay it and show
 which console left vanilla. It also adds the reason to the game's own
 connection-error pop-up. It reads the match and never changes it.
 
-![Referee](docs/media/referee.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/media/blob/892408319a5c775e6b4926f83752a1b1f465a9e0" aria-label="Referee" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/referee.mp4)
 
 *Eden, 2026-10-29, detector build `b15e929`: an unmodded game plays back the
 recording of the console that left vanilla and stops at the desync ("This
@@ -39,7 +39,7 @@ replay can't be played"). The run is in [docs/EDEN-PROOF.md](docs/EDEN-PROOF.md)
 
 | | Without the reason | With 0.3.0 |
 |---|---|---|
-| **Desync** | ![Desync, without the reason: the game's connection-error pop-up and no Reason line](docs/media/desync-before.gif) | ![Desync, with 0.3.0: the same pop-up plus Reason: Desync detected](docs/media/desync-after.gif) |
+| **Desync** | <video src="https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/media/blob/f5c0cf311d86fb7e61b5a3159e3759dd87f86611" aria-label="Desync, without the reason: the game&#x27;s connection-error pop-up and no Reason line" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/desync-before.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/media/blob/26623eb2fb01c0e1e55bb0112cef5f8776a4dca8" aria-label="Desync, with 0.3.0: the same pop-up plus Reason: Desync detected" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/desync-after.mp4) |
 
 *Eden, 2026-11-06, the same Quickplay route with TrainingRooms 0.2.0-rc.2
 (`23b89786`) on one console, so the first death desyncs. Without: release
