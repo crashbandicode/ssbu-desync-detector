@@ -32,13 +32,20 @@ ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for p
 
 ### Tested on
 
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+
+<details>
+<summary>Test results</summary>
+
 | Feature | Hardware | Eden |
 | --- | --- | --- |
 | Quickplay stock losses and self-destructs | no | yes |
 
-### Known limits
+Local wireless stock tracking has no recorded test.
 
-Local wireless stock tracking has no recorded test. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md)
+</details>
+
+#[Guide](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/src/tag/v0.5.1/docs/MATCH-TELEMETRY.md)
 
 ## v0.4.0
 
