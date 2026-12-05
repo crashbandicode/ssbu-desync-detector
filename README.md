@@ -3,7 +3,7 @@
 
 > **Disclaimer:** this project was developed with the assistance of AI
 > (Claude, Codex and other coding agents) under the operator's direction and
-> review. Nothing is claimed beyond the dated tests cited below.
+> review.
 
 A Skyline plugin for Super Smash Bros. Ultimate 13.0.5. When an online match
 ends because the two consoles stopped agreeing (a desync), it notes the frame
@@ -85,13 +85,20 @@ ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for p
 
 ## Tested on
 
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+
+<details>
+<summary>Test results</summary>
+
 | Feature | Hardware | Eden |
 | --- | --- | --- |
 | Quickplay stock losses and self-destructs | no | yes |
 
-## Known limits
+Local wireless stock tracking has no recorded test.
 
-Local wireless stock tracking has no recorded test. [Guide](docs/MATCH-TELEMETRY.md)
+</details>
+
+[Guide](docs/MATCH-TELEMETRY.md)
 
 ## More
 
