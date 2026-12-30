@@ -55,6 +55,8 @@ connection-error pop-up. It reads the match and never changes it.
 
 ## Current release
 
+**v0.5.2** (2026-12-29) is the current release. Maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed. It behaves as v0.5.1, described below. Tested in Eden, not yet on a Switch. [Download](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/tag/v0.5.2)
+
 ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for players investigating a disconnect.
 
 ## What you need
@@ -69,7 +71,7 @@ ssbu-desync-detector v0.5.1 (2026-11-18) records how an online match ended for p
 ## Install
 
 1. Fully close Smash. In Eden, use its `sdmc` folder for `sd:/`.
-2. Download [libssbu_desync_detector.nro](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.5.1/libssbu_desync_detector.nro) and copy it to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
+2. Download [libssbu_desync_detector.nro](https://git.syntaxbyexample.com/intpa/ssbu-desync-detector/releases/download/v0.5.2/libssbu_desync_detector.nro) and copy it to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_desync_detector.nro`.
 3. Keep `manifest.json` and `SHA256SUMS.txt` on your computer if you want to verify the download.
 
 **Update.** Replace the existing NRO. Keep recordings in `sd:/ultimate/ssbu-desync-detector/`.
